@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff0f5">
+<title>For My Love 💗</title>
+<style>
+:root{--pink:#ff6f9f;--deep:#e84f86;--soft:#fff0f5;--ink:#5d3446;--cream:#fffafc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#fff 0 8%,transparent 30%),linear-gradient(145deg,#ffe4ee,#fff6f8 55%,#ffe9f0);overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{width:min(100% - 28px,560px);margin:auto;padding:22px 0 44px;min-height:100svh;display:flex;align-items:center}
+.panel{width:100%;background:#ffffffd9;border:1px solid #fff;box-shadow:0 18px 55px #d95b851c;border-radius:28px;padding:clamp(20px,5vw,34px);text-align:center;position:relative;overflow:hidden}
+.eyebrow{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#d76b91;font-weight:800}
+h1{font-size:clamp(2rem,9vw,3.1rem);line-height:1.05;margin:12px 0;color:#c94377}
+h2{font-size:clamp(1.45rem,6vw,2rem);margin:12px 0;color:#c94377}
+p{line-height:1.6}
+.sub{color:#956b7c;margin:0 auto 20px;max-width:390px}
+.primary,.secondary,.answer{width:100%;border-radius:17px;padding:15px 18px;font-weight:800;transition:transform .15s,filter .15s}
+.primary{background:linear-gradient(135deg,#ff79a6,#e94d86);color:white;box-shadow:0 8px 18px #e94d8633}
+.secondary{background:#fff0f5;color:#c94377;border:1px solid #ffd0df;margin-top:10px}
+.primary:active,.secondary:active,.answer:active{transform:scale(.98)}
+.cake-area{height:210px;display:flex;align-items:center;justify-content:center;position:relative;margin:6px 0 18px}
+.cake{position:relative;width:190px;height:135px}
+.plate{position:absolute;bottom:3px;left:0;width:190px;height:17px;border-radius:50%;background:#f5b6cc;box-shadow:0 5px 0 #e98eae}
+.layer{position:absolute;left:18px;width:154px;border-radius:13px 13px 18px 18px;background:linear-gradient(90deg,#f58eaf,#ffd0df 48%,#f58eaf);box-shadow:inset 0 -8px #e8789e}
+.layer.bottom{height:57px;bottom:16px}
+.layer.top{height:42px;bottom:68px;left:34px;width:122px;background:linear-gradient(90deg,#ffe0eb,#fff5f8,#ffd5e3)}
+.icing{position:absolute;bottom:91px;left:34px;width:122px;height:17px;border-radius:50%;background:#fff8fb;box-shadow:0 7px 0 #f5a9c2}
+.drip{position:absolute;bottom:77px;left:47px;width:13px;height:25px;background:#fff8fb;border-radius:0 0 9px 9px;box-shadow:34px 4px #fff8fb,70px -1px #fff8fb}
+.candle{position:absolute;bottom:105px;left:91px;width:9px;height:38px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 5px,#ff82aa 5px 10px);z-index:2}
+.flame{position:absolute;bottom:143px;left:88px;width:15px;height:22px;background:radial-gradient(ellipse at 50% 65%,#fff7a8 0 25%,#ffb347 50%,#ff6b45 75%);border-radius:50% 50% 45% 45%;filter:drop-shadow(0 0 8px #ffb347);animation:flicker .7s infinite alternate;transform-origin:bottom}
+@keyframes flicker{to{transform:rotate(7deg) scale(.9)}}
+.cake.off .flame{display:none}
+.cake.off .candle:after{content:"";position:absolute;top:-5px;left:4px;width:22px;height:2px;background:#999;transform:rotate(-25deg)}
+.sparkle{position:absolute;color:#f4a2bf;font-size:22px;animation:float 3s ease-in-out infinite}
+.s1{top:20px;left:15%}.s2{top:30px;right:15%;animation-delay:1s}.s3{bottom:18px;right:20%;animation-delay:.5s}
+@keyframes float{50%{transform:translateY(-12px) rotate(12deg)}}
+.progressline{height:9px;background:#ffe1eb;border-radius:20px;overflow:hidden;margin:15px 0 7px}
+.progressfill{height:100%;width:0;background:linear-gradient(90deg,#ff9cba,#e94d86);border-radius:20px;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.78rem;color:#a7788b;font-weight:700}
+.qtext{font-size:clamp(1.25rem,5vw,1.65rem);font-weight:850;line-height:1.3;margin:25px 0 20px}
+.answers{display:grid;gap:10px}
+.answer{background:#fff5f8;border:1px solid #ffd8e5;color:#8e4865;text-align:left;display:flex;align-items:center;gap:10px}
+.answer:hover{filter:brightness(.985)}
+.answer .emoji{font-size:1.25rem}
+.feedback{min-height:54px;margin:15px 0 5px;padding:12px;border-radius:15px;background:#fff0f5;color:#b64a77;font-weight:750;line-height:1.45;display:none}
+.feedback.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.small{font-size:.82rem;color:#a7788b}
+.hidden{display:none!important}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:rise 5s linear forwards;z-index:0}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.final-letter{background:#fff6f9;border:1px dashed #f2a6bf;border-radius:18px;padding:18px;text-align:left;line-height:1.75;margin:18px 0}
+input{width:100%;padding:14px;border:1px solid #ffd0df;border-radius:14px;background:#fff9fb;color:var(--ink);font:inherit;margin:8px 0 14px}
+.footer{margin-top:18px;font-size:.75rem;color:#bb8a9d}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <main class="panel">
+  <section id="intro">
+   <div class="eyebrow">a little birthday surprise</div>
+   <h1>Happy Birthday,<br>My Love! 💗</h1>
+   <p class="sub">I made a tiny world of cake, silly questions, and a whole lot of love. Ready, birthday girl?</p>
+   <div class="cake-area">
+    <span class="sparkle s1">✦</span><span class="sparkle s2">♡</span><span class="sparkle s3">✧</span>
+    <div class="cake" id="cake">
+     <div class="flame" id="flame"></div><div class="candle"></div>
+     <div class="icing"></div><div class="drip"></div>
+     <div class="layer top"></div><div class="layer bottom"></div><div class="plate"></div>
+    </div>
+   </div>
+   <p class="sub" id="cakeHint">First, make a wish and blow out your candle. ✨</p>
+   <button class="primary" id="blowBtn">🎂 Blow out the candle</button>
+   <button class="secondary hidden" id="startBtn">Let's play, My Love 💕</button>
+   <p class="footer">Made with an unreasonable amount of affection.</p>
+  </section>
+
+  <section id="game" class="hidden">
+   <div class="eyebrow">the very serious love quiz 😂</div>
+   <div class="meta"><span id="stage">ROUND 1 · THE BASICS</span><span id="count">1 / 100</span></div>
+   <div class="progressline"><div class="progressfill" id="progress"></div></div>
+   <div class="qtext" id="question"></div>
+   <div class="answers" id="answers"></div>
+   <div class="feedback" id="feedback" aria-live="polite"></div>
+   <button class="primary hidden" id="nextBtn">Next question 💗</button>
+   <p class="small">No wrong answers… although some answers may be investigated. 👀</p>
+  </section>
+
+  <section id="ending" class="hidden">
+   <div class="eyebrow">you made it, birthday girl</div>
+   <h1>100 questions.<br>One favourite person. 💞</h1>
+   <p class="sub">And somehow, I still have a million more things I want to ask you.</p>
+   <div style="font-size:3.5rem;margin:14px">💐💗🎂</div>
+   <div class="final-letter">
+    <strong>To My Love,</strong><br><br>
+    Happy Birthday, beautiful. I hope this new chapter brings you peaceful days, loud laughter, exciting little adventures, and every good thing your heart is wishing for.<br><br>
+    Thank you for being you. I hope you always feel appreciated, cherished, and loved—not just today, but on ordinary Tuesdays and all the little days in between.<br><br>
+    I can't promise I'll never annoy you. Actually, I can almost guarantee the opposite. 😂 But I can promise to keep choosing kindness, keep making you smile, and keep finding new reasons to adore you.<br><br>
+    Make a wish, eat some cake, and remember: someone is very, very lucky to have you in their world.<br><br>
+    <strong>Happy Birthday, My Love. I love you! ❤️</strong>
+   </div>
+   <button class="primary" id="againBtn">Play our little game again ↻</button>
+   <p class="footer">The birthday celebration may end. The affection does not. ♡</p>
+  </section>
+ </main>
+</div>
+<script>
+const questions = [
+["Do you love me? ❤️",["YES, obviously! 💗","More than yesterday! 🥹","NO 😈"],["Correct answer. I knew you had excellent taste. 😌","Awww. Come here, you! 🫂","EXCUSE ME?! 😂 That option was added by a mischievous bug. Try again if you want—or keep your answer, you brave soul!"]],
+["Am I your favourite notification? 📱",["Always! 💕","Depends who's texting 😂","Nope"],["I'll try not to let it go to my head. (I will.)","Fair. But I hope my name makes you smile.","Ouch. My imaginary phone just fell face-down. 😭"]],
+["Would you share your dessert with me? 🍰",["Every time!","One bite only!","Absolutely not 😂"],["That is true love. Or excellent dessert strategy.","I'll take that one precious bite very seriously.","Noted. I will bring my own spoon. 😤"]],
+["Who is more dramatic? 🎭",["You, obviously","Me, obviously","We're equally dramatic"],["Rude but possibly accurate. 😂","I have no idea what you mean. *dramatic sigh*","A perfect match, then. 🎬"]],
+["Would you go on a midnight snack mission with me? 🌙",["YES, let's go!","Only if there's pizza","I'm sleeping 😴"],["Adventure unlocked!","Pizza is a valid love language.","I'll bring snacks to your dreams. 😂"]],
+["Do I make you smile? 😊",["All the time","Sometimes, don't get too proud","No"],["My heart just did a little happy dance. 💗","I'll take 'sometimes' and work for a promotion.","Challenge accepted. One smile mission coming up."]],
+["If I were a dessert, what would I be? 🍓",["Chocolate cake","Strawberry ice cream","A spicy little jalebi"],["Sweet choice. I'll accept extra frosting.","Cute and impossible to resist? Sounds right.","Sweet, twisty, and a little chaotic. Perfect."]],
+["Would you let me steal your hoodie? 🧥",["Take it, it's yours","Only one hoodie","NEVER"],["It is now officially our hoodie. 😌","I shall negotiate for hoodie custody.","I'll admire it from a respectful distance. 😂"]],
+["Do you miss me when we're apart? 🥺",["Every second","A little bit","I'm too busy being awesome"],["Sending the biggest virtual hug. 🫂","A little bit is still a bit. I'll take it!","True. Being awesome is a full-time job. 😎"]],
+["Can I be your personal annoying person forever? 😇",["Lifetime contract!","Trial period first","No vacancy"],["Contract signed in glitter ink. ✨","I'll behave during the trial. Maybe.","I'll submit my application again next birthday. 😂"]],
+["Would you choose a hug or a kiss right now? 💋",["A long hug","A sweet kiss","Both, obviously"],["Come here. Biggest hug incoming. 🫂","Mwah! A birthday kiss for you. 💋","Greedy? Same. You deserve both."]],
+["Who wins an argument? ⚖️",["You","Me","The snack break"],["I respect your confidence. 😂","I admire your confidence even more.","The wisest judge in the land."]],
+["Would you dance with me in the kitchen? 💃",["Even without music","Only if you dance well","I'll be the DJ"],["Our kitchen is now a dance floor. 🎶","I make no promises about my footwork.","DJ, play our ridiculous love song!"]],
+["What's our ideal date? 🌷",["Cozy movie night","Long walk and deep talks","A spontaneous adventure"],["Blanket, snacks, and you. Perfect.","Let's talk until we forget the time.","Pack a bag. Let's collect memories."]],
+["Would you steal my fries? 🍟",["Obviously, yours taste better","I'll ask nicely","I don't steal food"],["I knew it. Sharing is caring. 😂","You may have the first fry.","A rare and noble human."]],
+["If I became a potato, would you still love me? 🥔",["Yes, my cute potato","I'd make you fries","I'd plant you"],["Our love is root-level strong. 😭","A delicious but concerning answer.","Please water me daily. 🌱"]],
+["Would you watch my favourite movie twice? 🎬",["A hundred times","If there's popcorn","Make me a deal"],["That's commitment. And possibly popcorn poisoning.","Popcorn is mandatory. 🍿","Deal: movie night and your favourite snacks."]],
+["Are birthday wishes allowed to be unlimited? 🎁",["For you, yes","Three wishes only","Terms and conditions apply"],["I wish for your happiness. That's one.","I'll use my three wisely!","I'll read the fine print with a heart-shaped magnifier."]],
+["Would you travel the world with me? 🌍",["Anywhere with you","Beach first!","Mountains first!"],["The destination is secondary; the company is everything.","Beach sunsets and salty hair. Yes!","Mountain air and cozy sweaters. Yes!"]],
+["Can we grow old and still be silly? 👵👴",["Absolutely","I'll be the sillier one","We already qualify"],["Our future has excellent comedy potential. 💗","A competitive silliness era awaits.","We are simply preparing early. 😂"]],
+["Do you think I'm cute? 🐻",["The cutest","Sometimes 🙄","Don't fish for compliments"],["I will be smiling about this all day.","Sometimes? I'll take my tiny victory.","Too late. Compliment fishing season is open."]],
+["Would you let me sing for you? 🎤",["Front-row seat!","Only if you don't scare the neighbours","Please don't 😂"],["One private concert coming up.","I'll keep the volume neighbour-friendly.","I'll stick to love notes. Probably safer."]],
+["What's better: flowers or chocolates? 🌹",["Flowers","Chocolates","Both, don't be silly"],["A bouquet just for you. 💐","Chocolate emergency supply incoming.","You understand the assignment."]],
+["Would you forgive my terrible jokes? 🤡",["Always","Only the good ones","Never"],["Then I'm safe. My jokes are unstoppable.","I'll keep a few good ones in reserve.","I'll appeal to the comedy court. 😂"]],
+["If we had a pet, what would we name it? 🐾",["Mochi","Biscuit","Tiny Boss"],["Mochi has already stolen my heart.","Biscuit gets the first treat.","Tiny Boss will definitely run the house."]],
+["Would you let me plan a surprise date? 🎀",["Surprise me!","Give me one hint","I need the whole plan"],["Operation butterflies is underway. 🤫","Hint: good food and your smile.","I respect a well-organised queen."]],
+["Do you like forehead kisses? 🥹",["My favourite","Only from you","I'm not telling"],["A gentle one, just for you. 💗","Then consider this your special one.","Mysterious! I'll keep the kisses imaginary for now."]],
+["Who is the better cuddler? 🧸",["You","Me","We need more research"],["I accept this scientific result.","The cuddle champion has spoken.","A very important research project awaits."]],
+["Would you rather get 100 roses or 100 hugs? 💐",["100 roses","100 hugs","A mix of both"],["A whole garden for my favourite person.","A hundred hugs, delivered one by one. 🫂","Best answer. Maximum affection!"]],
+["Do you believe in little everyday romance? ✨",["Yes, always","Big gestures too","Just be genuine"],["Little notes and random hugs forever.","Grand gestures with tiny sweet moments.","Exactly. The heart notices the real things."]],
+["Would you let me be your emergency snack supplier? 🍫",["Hired!","Only premium snacks","I'll bring my own"],["Your snack delivery service is active.","Premium snack standards accepted.","A snack picnic for two, then."]],
+["If I sent you a silly selfie, what would you do? 🤳",["Save it forever","Laugh and tease you","Send one sillier"],["I have officially become a treasured artifact.","I expect gentle teasing only. 😂","A selfie battle! Winner gets a kiss."]],
+["Would you build a blanket fort with me? 🏰",["YES, with fairy lights","Only if it's huge","I'm too grown up"],["Fort Love is officially open. ✨","We need pillows, snacks, and a secret password.","Adulthood is cancelled for tonight."]],
+["What's the best sound? 🎵",["Your laugh","Rain on the window","Our favourite song"],["I hope I get to hear that laugh often.","Cozy weather and cozy company.","Adding it to our imaginary soundtrack."]],
+["Would you let me choose our matching outfits? 👕",["Of course","One matching accessory","I have better style"],["Matching outfits incoming!","Subtle matching. Very cute.","I respect the fashion authority."]],
+["If I got lost in a mall, what would you do? 🛍️",["Come find you","Call me 20 times","Enjoy the peace 😂"],["Rescue mission with a hug at the end.","My phone battery is in danger. 😂","Wow. I'll send a postcard from the food court."]],
+["Do you want a lifetime supply of compliments? 💌",["Yes please","Only honest ones","I'll get embarrassed"],["You deserve every sincere one.","Only the realest, always.","I'll whisper them so you can blush privately."]],
+["Would you share your playlist with me? 🎧",["Every song","Only my favourites","You make your own"],["Our playlist is about to get legendary.","I'll listen carefully to every favourite.","Challenge accepted. Send me the first song."]],
+["What should our couple superpower be? 🦸",["Instant hugs","Finding snacks","Making each other laugh"],["The world needs more hugs.","An unbeatable snack-detection team.","Our enemies will never survive our jokes."]],
+["Would you go stargazing with me? 🌌",["All night","Bring a blanket first","Only somewhere cozy"],["I'll save you the prettiest star. ✨","Blanket, snacks, and sky watching.","Cozy stargazing date it is."]],
+["Do you like being called My Love? 💗",["I love it","Give me a cute nickname","Make it a surprise"],["Then My Love it is, always.","Nickname brainstorming has begun.","A secret nickname is loading..."]],
+["Would you let me take 500 photos of you? 📸",["Yes, I'm photogenic","Only 10","You better choose the best"],["A whole album of my favourite smile.","Ten excellent photos. Understood.","The photographer accepts the challenge."]],
+["Who would survive longer without a phone? 📵",["You","Me","Neither of us"],["I have been exposed. 😭","A bold claim. Let's test it never.","We are a modern disaster duo."]],
+["Would you try a new food with me? 🍜",["Absolutely","After you taste it","Depends what it is"],["Food adventure unlocked!","I'll be the brave taste tester.","Fair. No mysterious mystery soup."]],
+["Would you let me win a game sometimes? 🎮",["No, earn it","Maybe once","You're already lucky"],["I respect a worthy opponent.","A generous champion. 😌","My luck is clearly excellent."]],
+["If we had a whole free day, what would you pick? ☀️",["Stay in together","Explore somewhere new","Eat our way through town"],["Pajamas and peace. Perfect.","Adventure buddies, let's go.","A delicious itinerary. I'm in."]],
+["Do you like random 'thinking of you' messages? 💬",["They make my day","Send more!","I prefer calls"],["Then expect a little hello now and then.","Message delivery service: unlimited. 💗","A call just to hear your voice."]],
+["Would you let me decorate your birthday cake? 🎂",["Yes, make it cute","Only if it's edible art","I'll supervise"],["Pink frosting and extra hearts!","I accept the edible-art challenge.","The birthday boss is in charge."]],
+["What's more romantic? 🌙",["A handwritten note","A long conversation","A quiet hug"],["I'll write you something from the heart.","Let's forget the clock for a while.","Sometimes a hug says it all."]],
+["Can I have the last bite of your cake? 🍰",["Yes, take it","Half only","Absolutely not"],["A sacrifice worthy of legend. 😂","A fair and delicious agreement.","I knew cake would test our love."]],
+["Would you choose a sunrise date or sunset date? 🌅",["Sunrise","Sunset","Both, please"],["Early morning magic. I'll bring coffee.","Golden-hour romance. 💛","A full-day date? Excellent planning."]],
+["Do you think we make a good team? 🤝",["The best team","Work in progress","We need snacks first"],["Teamwork makes the dream work. 💗","Every great team keeps learning.","Snacks are the foundation of teamwork."]],
+["Would you let me make you breakfast? 🥞",["Yes, chef!","Only if it's pancakes","I'll help"],["Breakfast in bed, coming right up.","Pancakes shaped like hearts. Attempting it!","Cooking together sounds even better."]],
+["What should I do when you're having a bad day? 🌧️",["Listen to me","Make me laugh","Give me a hug"],["I'll listen without rushing you.","I have a collection of terrible jokes ready.","A warm, safe hug whenever you want."]],
+["Would you like a tiny love note in your pocket? 💌",["I'd keep it","I'd blush","I'd write one back"],["A little paper reminder that you're loved.","Mission: make you blush. Complete. 😌","A note exchange! My favourite."]],
+["If we were cartoon characters, who would we be? 🎨",["The cute duo","The chaotic duo","The sleepy duo"],["Adorable and unstoppable.","A little chaos, a lot of love.","Powered by naps and affection."]],
+["Would you let me pick our next adventure? 🧭",["Lead the way","Tell me the vibe","I'll pick the snacks"],["Adventure captain reporting for duty.","A mysterious but delightful plan awaits.","Snack manager is the most important role."]],
+["Do you want to make more memories together? 📷",["A million more","One at a time","Let's start today"],["A million little moments. 💗","The best memories grow naturally.","Today sounds like a beautiful start."]],
+["Would you dance with me even if we got the steps wrong? 💃",["Especially then","I'll teach you","We can just sway"],["Wrong steps, right person. ❤️","Dance instructor, I'm ready.","A slow dance sounds perfect."]],
+["What would you name our imaginary café? ☕",["The Love Café","Two Spoons","Cuddle & Coffee"],["Reserved table for two!","Two spoons, one dessert. Cute.","Coffee, cuddles, and no rush."]],
+["Would you let me make a playlist just for you? 🎶",["Please do!","Only songs I like","I'll make one for you too"],["Every track will have a little meaning.","Quality control accepted. 😂","A playlist exchange date!"]],
+["Would you rather receive a surprise letter or surprise visit? 💌",["A letter","A visit","A phone call first"],["I'll make the words count.","Only if the timing feels right. 💗","A little warning and a lot of excitement."]],
+["Do you think laughter is important in love? 😂",["More than anything","Absolutely","Especially your silly jokes"],["Then we're going to laugh a lot.","A happy heart is a beautiful thing.","My comedy career is finally taking off."]],
+["Would you let me be your plus-one to everything? 🎟️",["Of course","Most things 😂","Only fun things"],["Your favourite event buddy. 💗","I'll behave. Mostly.","Fun things are my speciality."]],
+["If I made you a handmade gift, would you like it? 🎁",["I'd treasure it","Even if it's messy","I love thoughtful gifts"],["Every little detail is made with care.","Messy means extra personality.","A thoughtful gift is always special."]],
+["Would you rather have a picnic or a fancy dinner? 🧺",["Picnic under the sky","Fancy dinner","Surprise me"],["A blanket, fruit, and you. Perfect.","Dress up and make a night of it.","The mystery date planner is activated."]],
+["Can we have a silly tradition just for us? 🫶",["Yes, let's invent one","I have an idea","Surprise me"],["Tradition number one: celebrate us.","Tell me! I'm listening.","A secret handshake, perhaps?"]],
+["Would you let me cheer for you loudly? 📣",["Be my biggest fan","Quiet support is better","Both"],["Front row, heart-shaped sign. 💗","I'll be your calm corner.","Loud when you want, quiet when you need."]],
+["What's your favourite kind of surprise? 🎀",["Something thoughtful","Something funny","Something adventurous"],["I love a meaningful little detail.","Prepare for a silly surprise. 😂","Let's make a story worth retelling."]],
+["Would you pick matching bracelets with me? 📿",["Yes, cute!","Only simple ones","Let's choose together"],["A tiny reminder of us.","Simple and sweet. Perfect.","Shopping date unlocked!"]],
+["Would you let me cook your favourite meal? 🍲",["Yes, please","I'll help you","Let's order it 😂"],["Chef's special, made with love.","Cooking together is even sweeter.","Ordering food is also a valid love language."]],
+["Do you want more random adventures this year? 🚲",["So many!","A few good ones","Let's see where life goes"],["Our memory collection is expanding.","Quality over quantity. I like it.","One beautiful day at a time."]],
+["If I sent a voice note saying 'I miss you', what would you do? 🎙️",["Send one back","Call immediately","Smile secretly"],["Voice-note ping-pong!","A call would make my day.","I hope it leaves a little smile."]],
+["Would you let me be cheesy sometimes? 🧀",["Please be cheesier","A little is cute","I'll roast you"],["I have a whole cheese factory. 😂","A tasteful amount of cheese, understood.","Roast me gently, birthday queen."]],
+["What's one thing you want to do this birthday year? 🌟",["Try something new","Reach a big goal","Feel happier and calmer"],["I'll cheer for every new beginning.","Your goals deserve room to grow.","You deserve peace and happiness."]],
+["Would you like a hug right now? 🫂",["YES","A very long one","Send it through the screen"],["Hug delivered with extra warmth. 💗","Not letting go for at least three seconds. 😂","Virtual hug incoming!"]],
+["Can I call you my favourite human? 🥰",["You may","Only if I'm your favourite too","That's cheesy"],["Official title granted. 💗","You absolutely are.","Cheesy? Yes. Sincere? Also yes."]],
+["Would you keep a little photo memory of today? 📸",["Of course","Let's take one together","I prefer living the moment"],["A memory worth keeping.","Smile! One for the birthday album.","The moment matters most."]],
+["If we had a secret handshake, what would it include? 🤜",["A heart shape","A silly dance","A high five"],["Heart hands, obviously. 🫶","The sillier, the better.","Classic and iconic."]],
+["Would you let me plan a whole day around your favourites? 💝",["That sounds perfect","Only if I help","Start with food"],["Your favourite things deserve a whole day.","Planning together sounds lovely.","Food-first planning. A genius."]],
+["Do you know how special you are? 🌷",["I hope so","Tell me again","I'm learning"],["You are more special than you know.","Gladly: you matter, so much. 💗","And I hope you keep discovering it."]],
+["Would you like to receive flowers for no reason? 🌸",["Any day!","Only sometimes","A handwritten note too"],["No-reason flowers are the best reason.","Random flower delivery, noted.","Flowers and words. A lovely combination."]],
+["Can we promise to talk things through kindly? 🤍",["Always try","Yes, with patience","Even when it's hard"],["That's the kind of promise that matters.","Patience and honesty, always.","We'll keep choosing understanding."]],
+["Would you rather replay our funniest moment or sweetest moment? 🎞️",["Funniest!","Sweetest","Both, immediately"],["I need that laugh again. 😂","Saving that warm feeling.","Director's cut: all the memories!"]],
+["Do you want to make a bucket list together? 📝",["Yes, let's fill it","One dream at a time","I'll bring ideas"],["Our list is about to get exciting.","Every dream gets its moment.","Idea partner officially hired."]],
+["Would you let me be your personal photographer on trips? 📷",["Yes, capture everything","Only candid photos","I'll take yours too"],["Memory photographer reporting!","Candid smiles are the best.","A camera duo. Perfect."]],
+["If I gave you the aux cord, what would you play? 🎵",["Our song","My current obsession","A surprise song"],["Our soundtrack starts now.","I promise to listen and learn it.","Mystery track incoming!"]],
+["Would you like a cosy rainy-day date? ☔",["Absolutely","With hot chocolate","Only if we stay warm"],["Rain tapping, hearts happy.","Hot chocolate for two. ☕","Blankets are officially invited."]],
+["Do you want me to keep learning how to love you better? 💗",["Yes, always","We can learn together","That means a lot"],["I want to keep growing with you.","Together is a lovely place to learn.","Your feelings matter to me."]],
+["Would you accept a thousand tiny reasons to smile? 😊",["Send them all","One at a time","I'll send some too"],["Challenge accepted. 💌","A little happiness, delivered daily.","Then let's make each other smile."]],
+["What should our next celebration be? 🎉",["A spontaneous date","A cosy night in","A big adventure"],["I'll save room in the calendar.","Snacks and comfort, coming up.","Let's make it unforgettable."]],
+["Are you ready for one last birthday question? 👀",["Bring it on!","I'm nervous 😂","Is there cake? "],["The final level awaits!","Don't worry, it's full of love.","There is ALWAYS cake. 🎂"]],
+["After all these questions… do you know you're loved? ❤️",["Yes, very much","I do, and I love you too","Ask me after cake"],["Good. I hope you feel it every day.","My heart just smiled. 🥹","Cake first, affection forever. Fair deal."]],
+["Would you save me the last piece of birthday cake? 🍰",["Of course, it's yours","I'll save half","No promises 😂"],["That is a love language. 💗","A fair and delicious compromise.","I'll arrive with my own emergency cake."]],
+["What's one word for our vibe? 💞",["Adorable","Chaotic","Unforgettable"],["I vote adorable with a little chaos.","A beautiful, snack-powered chaos.","That's the kind of story I want us to make."]],
+["Would you make a tiny wish for us tonight? 🌠",["Already did","I'll wish for happiness","It's a secret"],["I hope it comes true. ✨","May we always find reasons to smile.","A secret wish is extra magical."]],
+["Can I keep making you birthday surprises? 🎁",["Every year, please","Random days too","Only if there's cake"],["Every year, and then some. 💗","Random-day surprises are the sweetest.","Cake is now a required feature."]],
+["If I could give you one thing, what should it be? 🎀",["More peaceful days","More adventures","A lifetime of laughter"],["You deserve softness and peace.","Let's collect adventures together.","I'll keep working on my comedy. 😂"]],
+["Would you choose another 100-question game with me? 😭",["YES, let's go","Maybe next birthday","Only if it's shorter"],["I knew you were a champion. Round two someday!","I'll start writing the sequel next year.","A shorter version with extra cake. Deal."]],
+["One final thing: can I remind you that you mean the world to me? ❤️",["You can, anytime","I love you too","Come say it in person"],["Anytime, every day, My Love. 💗","You just made my whole day. 🥹","If only I could deliver this hug in person. 🫂"]]
+
+];
+const stages=["THE BASICS 💗","SWEET & SILLY 🍓","DATE NIGHT DREAMS 🌙","US AGAINST THE WORLD 🫶","A LITTLE DEEPER 🤍","THE FINAL LEVEL ✨"];
+let current=0,answered=false;
+const $=id=>document.getElementById(id);
+function show(id){["intro","game","ending"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function confetti(){for(let i=0;i<28;i++){let e=document.createElement("div");e.className="heart";e.textContent=["💗","💕","✨","🌸"][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+"vw";e.style.fontSize=(15+Math.random()*18)+"px";e.style.animationDuration=(3+Math.random()*3)+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),6500)}}
+$("blowBtn").addEventListener("click",()=>{$("cake").classList.add("off");$("cakeHint").textContent="Wish made? Good. Now let's make some birthday memories. 💗";$("blowBtn").classList.add("hidden");$("startBtn").classList.remove("hidden");confetti()});
+$("startBtn").addEventListener("click",()=>{show("game");render()});
+function render(){answered=false;let q=questions[current];$("count").textContent=(current+1)+" / "+questions.length;$("stage").textContent=stages[Math.min(5,Math.floor(current/17))];$("progress").style.width=(current/questions.length*100)+"%";$("question").textContent=q[0];$("feedback").className="feedback";$("feedback").textContent="";$("nextBtn").classList.add("hidden");$("answers").innerHTML="";
+q[1].forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.innerHTML='<span class="emoji">'+["💗","✨","🙈"][i%3]+'</span><span></span>';b.querySelector("span:last-child").textContent=a;b.addEventListener("click",()=>choose(i));$("answers").appendChild(b)})}
+function choose(i){if(answered)return;answered=true;let q=questions[current];$("feedback").textContent=q[2][i];$("feedback").classList.add("show");[...$("answers").children].forEach((b,n)=>{b.disabled=true;b.style.opacity=n===i?"1":".55";if(n===i)b.style.background="#ffe4ee"});$("nextBtn").textContent=current===questions.length-1?"See your birthday surprise 💝":"Next question 💗";$("nextBtn").classList.remove("hidden")}
+$("nextBtn").addEventListener("click",()=>{if(current<questions.length-1){current++;render();window.scrollTo({top:0,behavior:"smooth"})}else{show("ending");$("progress").style.width="100%";confetti();window.scrollTo({top:0,behavior:"smooth"})}});
+$("againBtn").addEventListener("click",()=>{current=0;show("intro");$("cake").classList.remove("off");$("cakeHint").textContent="First, make a wish and blow out your candle. ✨";$("blowBtn").classList.remove("hidden");$("startBtn").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"})});
+</script>
+</body>
+</html>
